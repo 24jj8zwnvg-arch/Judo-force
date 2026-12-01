@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Judo Fort">
+<meta name="theme-color" content="#1F3A5F">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Judo : force, puissance, cardio</title>
+<style>
+:root{--bg:#EEF1F5;--card:#fff;--tx:#14213A;--mut:#5B6780;--bd:#D5DBE5;--red:#C8102E;--grn:#2F6F4E;--ind:#1F3A5F;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1626;--card:#17233B;--tx:#E8EDF6;--mut:#9AA7C0;--bd:#2A3856;--red:#E5384F;--grn:#4FA77A;--ind:#8FB1E8}}
+:root[data-theme="dark"]{--bg:#0E1626;--card:#17233B;--tx:#E8EDF6;--mut:#9AA7C0;--bd:#2A3856;--red:#E5384F;--grn:#4FA77A;--ind:#8FB1E8}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Barlow,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+.hero{display:flex;align-items:flex-end;gap:14px;padding:8px 0 10px}
+.cd{font:700 80px/0.85 "Barlow Condensed","Avenir Next Condensed","Arial Narrow",Impact,sans-serif;color:var(--red)}
+.hero p{margin:0 0 4px;color:var(--mut)}
+.hero input{font:600 16px Barlow,system-ui,sans-serif;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:4px 8px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 4px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:22px;cursor:pointer}
+.nav div{text-align:center}
+.nav h2{margin:0}
+h2{font:700 26px/1.1 "Barlow Condensed","Avenir Next Condensed","Arial Narrow",Impact,sans-serif;margin:0}
+.dt{color:var(--mut);font-size:14px;margin:2px 0 0}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--grn);transition:width .3s}
+.pc{margin:6px 0 12px;color:var(--mut);font-size:14px}
+.c{display:flex;gap:12px;background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ind);border-radius:10px;padding:12px;margin-bottom:10px}
+.c.done{opacity:.6}
+.c.done h3{text-decoration:line-through}
+.ck{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--ind);background:transparent;color:#fff;font-size:20px;cursor:pointer;padding:0}
+.done .ck{background:var(--grn);border-color:var(--grn)}
+.c>div{flex:1;min-width:0}
+h3{margin:0;font-size:17px;font-weight:600}
+.c p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.go{margin-top:8px;background:var(--red);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:600 15px Barlow,system-ui,sans-serif;cursor:pointer}
+.nt{display:block;width:100%;margin-top:8px;padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:15px Barlow,system-ui,sans-serif}
+.tips{margin-top:18px;padding:14px;border:1px dashed var(--bd);border-radius:10px;color:var(--mut);font-size:15px}
+.tips b{color:var(--tx)}
+h2.s{font-size:22px;margin-top:26px}
+.wr{display:flex;gap:10px;align-items:center;margin-top:8px}
+.wr input{width:110px;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:16px Barlow,system-ui,sans-serif}
+.wr .go{margin:0}
+.wl{margin-top:8px;font-size:15px}
+.wl div{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)}
+.wl button{background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer}
+textarea{width:100%;height:70px;margin-top:8px;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:13px ui-monospace,monospace}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .go{margin-top:8px}
+.rs{background:none;border:0;color:var(--mut);text-decoration:underline;font:14px Barlow,system-ui,sans-serif;margin-top:22px;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+#tm{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:#1F3A5F;padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px)}
+#tm[hidden]{display:none}
+#tm.work{background:#C8102E}
+#tm.rest{background:#2F6F4E}
+#tph{font:700 44px/1 "Barlow Condensed","Avenir Next Condensed","Arial Narrow",Impact,sans-serif}
+#ttm{font:700 190px/1 "Barlow Condensed","Avenir Next Condensed","Arial Narrow",Impact,sans-serif;font-variant-numeric:tabular-nums}
+#trd{font-size:20px;margin-bottom:28px}
+.tb{display:flex;gap:12px}
+.tb button{background:rgba(255,255,255,.2);color:#fff;border:2px solid #fff;border-radius:10px;padding:12px 22px;font:600 18px Barlow,system-ui,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero"><div class="cd" id="cd">J-19</div><p>avant ta compétition<br><input type="date" id="cp" aria-label="Date de la compétition"></p></div>
+
+  <div class="nav">
+    <button id="pv" aria-label="Semaine précédente">‹</button>
+    <div><h2 id="wt"></h2><p class="dt" id="wd"></p></div>
+    <button id="nx" aria-label="Semaine suivante">›</button>
+  </div>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="pc" id="pc"></div>
+
+  <div id="list"></div>
+
+  <div class="tips">
+    <b>Règles simples.</b> Jamais 2 séances dures le même jour. Au moins 1 jour de repos complet par semaine. Si tu manques de temps ou si tu es fatigué (poste de nuit), garde le fractionné, la force et ton endurance d’1 h, et saute d’abord l’endurance 2 et la puissance. Échauffe-toi toujours, et la technique passe avant la charge.<br><br>
+    <b>Progression.</b> Quand tout passe avec 1 à 2 répétitions en réserve, ajoute un peu de charge à la séance suivante. Le cycle se répète toutes les 4 semaines : 2 de montée, 1 de pic, 1 de décharge.
+  </div>
+
+  <h2 class="s">Poids</h2>
+  <p class="dt">Objectif : rester sous 66 kg. Regarde la tendance sur 2 à 3 semaines plutôt que le chiffre du jour : avec la musculation, le poids peut monter un peu sans que tu grossisses.</p>
+  <div class="wr"><input id="wi" type="text" inputmode="decimal" placeholder="kg" aria-label="Poids en kg"><button class="go" id="wa">Ajouter</button></div>
+  <div class="wl" id="wl"></div>
+
+  <h2 class="s">Sauvegarde entre appareils</h2>
+  <p class="dt">Tes données restent sur chaque appareil. Pour les copier de l’iPhone vers l’iPad ou le Mac : exporte ici, colle sur l’autre appareil, puis importe.</p>
+  <textarea id="bk" aria-label="Données" placeholder="Les données apparaissent ici"></textarea>
+  <div class="row"><button class="go" id="ex">Exporter</button><button class="go" id="im">Importer</button></div>
+  <p class="dt" id="bm"></p>
+
+  <button class="rs" id="rs">Tout réinitialiser</button>
+</main>
+
+<div id="tm" hidden>
+  <div id="tph"></div>
+  <div id="ttm"></div>
+  <div id="trd"></div>
+  <div class="tb"><button id="tp">Pause</button><button id="ts">Arrêter</button></div>
+</div>
+
+<script>
+var START=[2026,10,30];
+var L={
+ L1:{n:"Montée en charge 1",fs:3,fr:8,rest:"90 s",ps:3,pr:5,hw:30,hr:30,hn:8,en:60,eo:40,jn:4},
+ L2:{n:"Montée en charge 2",fs:4,fr:6,rest:"2 min",ps:4,pr:5,hw:30,hr:30,hn:10,en:60,eo:40,jn:5},
+ L3:{n:"Pic du cycle",fs:5,fr:5,rest:"2 min",ps:5,pr:4,hw:40,hr:20,hn:8,en:60,eo:40,jn:6},
+ DEC:{n:"Décharge : on récupère",fs:2,fr:8,rest:"60 s",ps:2,pr:5,hw:30,hr:30,hn:6,en:45,eo:30,jn:3},
+ TAP:{n:"Affûtage avant compétition",fs:2,fr:6,rest:"90 s",ps:0,pr:0,hw:30,hr:30,hn:6,en:30,jn:0}
+};
+function phase(i){if(i===0)return"L1";if(i===1)return"L2";if(i===2)return"TAP";if(i===3)return"DEC";return["L1","L2","L3","DEC"][(i-4)%4]}
+function wkDate(i,add){return new Date(START[0],START[1],START[2]+7*i+add)}
+function fd(d){return d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}
+function build(i){
+  var p=L[phase(i)],s=[],tap=phase(i)==="TAP";
+  s.push({id:"force",t:"Force du corps entier",x:"Squat à la barre "+p.fs+" × "+p.fr+"<br>Soulevé de terre roumain (barre) "+p.fs+" × "+p.fr+"<br>Développé militaire haltères (ou pompes TRX) "+p.fs+" × "+p.fr+"<br>Tractions (ou rowing TRX) "+p.fs+" × "+p.fr+"<br>Gainage planche 3 × 40 s<br>Repos : "+p.rest+". "+(tap?"Léger, au plus tard le 14 déc.":"Charge qui te laisse 1 à 2 répétitions en réserve."),n:1});
+  if(p.ps)s.push({id:"puis",t:"Explosivité et puissance",x:"Sauts squat "+p.ps+" × "+p.pr+"<br>Swing kettlebell "+p.ps+" × "+(p.pr*2)+"<br>Push press haltères "+p.ps+" × "+p.pr+"<br>Pompes explosives "+p.ps+" × "+p.pr+"<br>Repos 2 min. Vitesse maximale : arrête dès que ça ralentit.",n:1});
+  s.push({id:"frac",t:"Fractionné : "+p.hn+" × ("+p.hw+" s vite / "+p.hr+" s lent)",x:"Échauffement 10 min. Vélo d’appart, corde à sauter ou course.",c:{w:p.hw,r:p.hr,n:p.hn,l:["Vite","Lent"]},n:1});
+  s.push({id:"end",t:"Endurance : "+p.en+" min sous 130 bpm",x:"Vélo d’appart ou marche, allure facile. C’est ta base pour garder ton poids stable.",n:1});if(p.eo)s.push({id:"end2",t:"Endurance 2 (facultative) : "+p.eo+" min sous 130 bpm",x:"Vélo ou marche, quand ton planning le permet. Saute-la si tu es fatigué.",n:1,o:1});
+  if(p.jn)s.push({id:"j1",t:"Judo 1 + finisher : "+p.jn+" rounds de 4 min",x:"Uchi-komi ou randori intense, 1 min de repos entre les rounds.",c:{w:240,r:60,n:p.jn,l:["Effort","Repos"]}});
+  else s.push({id:"j1",t:"Judo 1 : entraînement normal",x:"Pas de finisher cette semaine."});
+  s.push({id:"j2",t:"Judo 2 : entraînement normal",x:"Sans finisher."});
+  return s;
+}
+var K="judo-fort-v1",D={done:{},notes:{},comp:"2026-12-19",w:[]},cur=0;
+try{var r=JSON.parse(localStorage.getItem(K)||"null");if(r&&typeof r==="object"){D.done=r.done||{};D.notes=r.notes||{};D.comp=r.comp||D.comp;D.w=r.w||[]}}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+(function(){var n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),b=new Date(START[0],START[1],START[2]);cur=Math.max(0,Math.min(103,Math.floor((a-b)/(7*864e5))))})();
+function esc(v){return String(v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+var S=[];
+function render(){
+  S=build(cur);var h="",n=0,t=S.filter(function(s){return!s.o}).length;
+  S.forEach(function(s){
+    var k=cur+":"+s.id,d=!!D.done[k];if(d&&!s.o)n++;
+    h+="<div class=\"c"+(d?" done":"")+"\"><button class=\"ck\" data-k=\""+k+"\" aria-label=\"Séance faite\" aria-pressed=\""+d+"\">"+(d?"✓":"")+"</button><div><h3>"+s.t+"</h3><p>"+s.x+"</p>"+(s.c?"<button class=\"go\" data-g=\""+s.id+"\">Lancer le chrono</button>":"")+(s.n?"<input class=\"nt\" data-n=\""+k+"\" value=\""+esc(D.notes[k]||"")+"\" placeholder=\"Charges, ressenti…\" aria-label=\"Notes\">":"")+"</div></div>";
+  });
+  document.getElementById("list").innerHTML=h;
+  document.getElementById("wt").textContent="Semaine "+(cur+1)+" · "+L[phase(cur)].n;
+  document.getElementById("wd").textContent=fd(wkDate(cur,0))+" – "+fd(wkDate(cur,6));
+  document.getElementById("pb").style.width=(n/t*100)+"%";
+  var tot=Object.keys(D.done).length;
+  document.getElementById("pc").textContent=n+" sur "+t+" cette semaine · "+tot+" séance"+(tot>1?"s":"")+" au total";
+  var p=D.comp.split("-"),now=new Date(),a=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var j=Math.round((new Date(+p[0],+p[1]-1,+p[2])-a)/864e5);
+  document.getElementById("cd").textContent=j>0?"J-"+j:(j===0?"Jour J":"Passé");
+  document.getElementById("cp").value=D.comp;
+  var w="";
+  D.w.slice(-6).forEach(function(e,i){
+    var idx=D.w.length-Math.min(6,D.w.length)+i;
+    w+="<div><span>"+e.d+"</span><b>"+e.v.toFixed(1).replace(".",",")+" kg</b><button data-w=\""+idx+"\" aria-label=\"Supprimer\">×</button></div>";
+  });
+  document.getElementById("wl").innerHTML=w;
+}
+document.getElementById("list").addEventListener("click",function(e){
+  var k=e.target.getAttribute("data-k"),g=e.target.getAttribute("data-g");
+  if(k){if(D.done[k])delete D.done[k];else D.done[k]=1;save();render()}
+  if(g){S.forEach(function(s){if(s.id===g)startTimer(s.c)})}
+});
+document.getElementById("list").addEventListener("change",function(e){
+  var n=e.target.getAttribute("data-n");
+  if(n){if(e.target.value)D.notes[n]=e.target.value;else delete D.notes[n];save()}
+});
+document.getElementById("pv").addEventListener("click",function(){if(cur>0){cur--;render()}});
+document.getElementById("nx").addEventListener("click",function(){if(cur<103){cur++;render()}});
+document.getElementById("cp").addEventListener("change",function(e){if(e.target.value){D.comp=e.target.value;save();render()}});
+document.getElementById("wa").addEventListener("click",function(){
+  var i=document.getElementById("wi"),v=parseFloat(i.value.replace(",","."));
+  if(!(v>=30&&v<=250)){i.focus();return}
+  D.w.push({d:new Date().toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"}),v:v});
+  i.value="";save();render();
+});
+document.getElementById("wl").addEventListener("click",function(e){
+  var x=e.target.getAttribute("data-w");
+  if(x!==null){D.w.splice(+x,1);save();render()}
+});
+var bk=document.getElementById("bk"),bm=document.getElementById("bm");
+document.getElementById("ex").addEventListener("click",function(){
+  bk.value=JSON.stringify(D);bk.focus();bk.select();
+  try{navigator.clipboard.writeText(bk.value).then(function(){bm.textContent="Copié. Colle-le sur l’autre appareil."},function(){bm.textContent="Copie le texte ci-dessus."})}catch(e){bm.textContent="Copie le texte ci-dessus."}
+});
+document.getElementById("im").addEventListener("click",function(){
+  try{
+    var r=JSON.parse(bk.value);
+    if(!r||typeof r.done!=="object")throw 0;
+    D={done:r.done||{},notes:r.notes||{},comp:r.comp||"2026-12-19",w:r.w||[]};
+    save();render();bm.textContent="Données importées."
+  }catch(e){bm.textContent="Texte invalide : colle d’abord les données exportées."}
+});
+var rb=document.getElementById("rs"),rt=null;
+rb.addEventListener("click",function(){
+  if(rt){clearTimeout(rt);rt=null;D={done:{},notes:{},comp:"2026-12-19",w:[]};save();render();rb.textContent="Tout réinitialiser";return}
+  rb.textContent="Appuie encore pour confirmer";
+  rt=setTimeout(function(){rt=null;rb.textContent="Tout réinitialiser"},4000);
+});
+/* Chrono */
+var T=null,ac=null,tm=document.getElementById("tm");
+function beep(f,ms){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+ms/1000)}catch(e){}}
+function vib(){try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+function fmt(s){var m=Math.floor(s/60),r=s%60;return m>0?m+":"+(r<10?"0":"")+r:String(r)}
+function draw(){
+  var c=T.c;
+  tm.className=T.ph;
+  document.getElementById("tph").textContent=T.ph==="prep"?"Prépare-toi":T.ph==="work"?c.l[0]:T.ph==="rest"?c.l[1]:"Terminé, bravo !";
+  document.getElementById("ttm").textContent=T.ph==="done"?"✓":fmt(T.t);
+  document.getElementById("trd").textContent=T.ph==="done"?"":"Round "+T.r+" sur "+c.n;
+  document.getElementById("tp").hidden=T.ph==="done";
+  document.getElementById("tp").textContent=T.paused?"Reprendre":"Pause";
+  document.getElementById("ts").textContent=T.ph==="done"?"Fermer":"Arrêter";
+}
+function startTimer(c){
+  stopTimer();beep(1,1);
+  T={c:c,ph:"prep",t:5,r:1,paused:false};
+  tm.hidden=false;draw();
+  T.iv=setInterval(tick,1000);
+}
+function stopTimer(){if(T&&T.iv)clearInterval(T.iv);T=null;tm.hidden=true}
+function tick(){
+  if(T.paused)return;
+  T.t--;
+  if(T.t>0&&T.t<=3)beep(600,120);
+  if(T.t<=0){
+    var c=T.c;
+    if(T.ph==="prep"){T.ph="work";T.t=c.w;beep(900,400);vib()}
+    else if(T.ph==="work"){
+      if(T.r>=c.n){T.ph="done";clearInterval(T.iv);beep(900,800);vib()}
+      else{T.ph="rest";T.t=c.r;beep(500,300)}
+    }else if(T.ph==="rest"){T.r++;T.ph="work";T.t=c.w;beep(900,400);vib()}
+  }
+  draw();
+}
+document.getElementById("tp").addEventListener("click",function(){T.paused=!T.paused;draw()});
+document.getElementById("ts").addEventListener("click",stopTimer);
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+render();
+</script>
+</body>
+</html>
