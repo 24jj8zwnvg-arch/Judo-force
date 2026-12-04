@@ -1,245 +1,241 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d3b8f">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Judo Fort">
-<meta name="theme-color" content="#1F3A5F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cardio judo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>Judo : force, puissance, cardio</title>
+<link rel="icon" href="icon-192.png">
+<title>Cardio judo – 19 déc.</title>
 <style>
-:root{--bg:#EEF1F5;--card:#fff;--tx:#14213A;--mut:#5B6780;--bd:#D5DBE5;--red:#C8102E;--grn:#2F6F4E;--ind:#1F3A5F;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1626;--card:#17233B;--tx:#E8EDF6;--mut:#9AA7C0;--bd:#2A3856;--red:#E5384F;--grn:#4FA77A;--ind:#8FB1E8}}
-:root[data-theme="dark"]{--bg:#0E1626;--card:#17233B;--tx:#E8EDF6;--mut:#9AA7C0;--bd:#2A3856;--red:#E5384F;--grn:#4FA77A;--ind:#8FB1E8}
-*{box-sizing:border-box}
+:root{--bg:#eceff3;--sf:#fff;--ink:#101a33;--mute:#5b6784;--line:#d5dbe6;--blue:#1d3b8f;--work:#d6452f;--rest:#2f8f6b;--warm:#1d3b8f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--sf:#161d33;--ink:#eef1fa;--mute:#97a3c2;--line:#2a3452;--blue:#7f9bff;--work:#e0533d;--rest:#2f8f6b;--warm:#3b55b8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1220;--sf:#161d33;--ink:#eef1fa;--mute:#97a3c2;--line:#2a3452;--blue:#7f9bff;--work:#e0533d;--rest:#2f8f6b;--warm:#3b55b8;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Barlow,system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
-.hero{display:flex;align-items:flex-end;gap:14px;padding:8px 0 10px}
-.cd{font:700 80px/0.85 "Barlow Condensed","Avenir Next Condensed","Arial Narrow",Impact,sans-serif;color:var(--red)}
-.hero p{margin:0 0 4px;color:var(--mut)}
-.hero input{font:600 16px Barlow,system-ui,sans-serif;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:4px 8px}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 4px}
-.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:22px;cursor:pointer}
-.nav div{text-align:center}
-.nav h2{margin:0}
-h2{font:700 26px/1.1 "Barlow Condensed","Avenir Next Condensed","Arial Narrow",Impact,sans-serif;margin:0}
-.dt{color:var(--mut);font-size:14px;margin:2px 0 0}
-.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:10px}
-.bar i{display:block;height:100%;width:0;background:var(--grn);transition:width .3s}
-.pc{margin:6px 0 12px;color:var(--mut);font-size:14px}
-.c{display:flex;gap:12px;background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ind);border-radius:10px;padding:12px;margin-bottom:10px}
-.c.done{opacity:.6}
-.c.done h3{text-decoration:line-through}
-.ck{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--ind);background:transparent;color:#fff;font-size:20px;cursor:pointer;padding:0}
-.done .ck{background:var(--grn);border-color:var(--grn)}
-.c>div{flex:1;min-width:0}
-h3{margin:0;font-size:17px;font-weight:600}
-.c p{margin:2px 0 0;color:var(--mut);font-size:15px}
-.go{margin-top:8px;background:var(--red);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:600 15px Barlow,system-ui,sans-serif;cursor:pointer}
-.nt{display:block;width:100%;margin-top:8px;padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:15px Barlow,system-ui,sans-serif}
-.tips{margin-top:18px;padding:14px;border:1px dashed var(--bd);border-radius:10px;color:var(--mut);font-size:15px}
-.tips b{color:var(--tx)}
-h2.s{font-size:22px;margin-top:26px}
-.wr{display:flex;gap:10px;align-items:center;margin-top:8px}
-.wr input{width:110px;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:16px Barlow,system-ui,sans-serif}
-.wr .go{margin:0}
-.wl{margin-top:8px;font-size:15px}
-.wl div{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)}
-.wl button{background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer}
-textarea{width:100%;height:70px;margin-top:8px;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:13px ui-monospace,monospace}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row .go{margin-top:8px}
-.rs{background:none;border:0;color:var(--mut);text-decoration:underline;font:14px Barlow,system-ui,sans-serif;margin-top:22px;cursor:pointer;padding:0}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
-#tm{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:#1F3A5F;padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px)}
-#tm[hidden]{display:none}
-#tm.work{background:#C8102E}
-#tm.rest{background:#2F6F4E}
-#tph{font:700 44px/1 "Barlow Condensed","Avenir Next Condensed","Arial Narrow",Impact,sans-serif}
-#ttm{font:700 190px/1 "Barlow Condensed","Avenir Next Condensed","Arial Narrow",Impact,sans-serif;font-variant-numeric:tabular-nums}
-#trd{font-size:20px;margin-bottom:28px}
-.tb{display:flex;gap:12px}
-.tb button{background:rgba(255,255,255,.2);color:#fff;border:2px solid #fff;border-radius:10px;padding:12px 22px;font:600 18px Barlow,system-ui,sans-serif;cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{margin:0 0 4px;font-size:1.35rem;font-weight:700}
+.count{font-size:3.6rem;font-weight:800;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:6px 0 12px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--rest);transition:width .3s}
+.note{font-size:.85rem;color:var(--mute);margin:12px 0 18px}
+.day{position:relative;background:var(--sf);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.day.today{border-color:var(--blue);border-width:2px}
+.day.done .tt{text-decoration:line-through;color:var(--mute)}
+.head{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:12px 56px 12px 12px;cursor:pointer}
+.head:focus-visible,.ck input:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.dt{flex:none;width:44px;text-align:center;font-size:.75rem;color:var(--mute)}
+.dt b{display:block;font-size:1.4rem;color:var(--ink);line-height:1.1}
+.tt{font-weight:600}
+.tt small{display:block;font-weight:400;color:var(--mute);font-size:.82rem}
+.ck{position:absolute;right:0;top:0;bottom:0;width:56px;display:flex;align-items:center;justify-content:center}
+.ck input{width:26px;height:26px;accent-color:var(--rest)}
+.body{padding:0 14px 14px 68px}
+.body p{margin:0 0 10px}
+button.go,button.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;background:var(--blue);color:#fff;cursor:pointer}
+:root:not([data-theme="light"]) button.go{color:#0d1220}
+textarea{width:100%;margin-top:10px;font:inherit;font-size:.9rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;resize:vertical;min-height:44px}
+.comp{background:var(--blue)}
+.comp .tt,.comp .dt,.comp .dt b,.comp .tt small{color:#fff}
+.comp.done .tt{color:#ffffffcc}
+.tm{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));color:#fff;background:var(--warm);text-align:center}
+.tm[hidden]{display:none}
+.tm.work{background:var(--work)}.tm.rest{background:var(--rest)}
+.tm .lb{font-size:2rem;font-weight:800}
+.tm .cd{font-size:6.5rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.tm .nx,.tm .ov{opacity:.85}
+.tm .pb{width:100%;max-width:360px;height:8px;border-radius:4px;background:#ffffff40;overflow:hidden}
+.tm .pb i{display:block;height:100%;width:0;background:#fff}
+.tm .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.tm button{font:inherit;font-weight:700;border:2px solid #fff;background:transparent;color:#fff;border-radius:12px;padding:12px 20px;cursor:pointer}
+.tm button.main{background:#fff;color:#101a33}
 </style>
 </head>
 <body>
-<main>
-  <div class="hero"><div class="cd" id="cd">J-19</div><p>avant ta compétition<br><input type="date" id="cp" aria-label="Date de la compétition"></p></div>
-
-  <div class="nav">
-    <button id="pv" aria-label="Semaine précédente">‹</button>
-    <div><h2 id="wt"></h2><p class="dt" id="wd"></p></div>
-    <button id="nx" aria-label="Semaine suivante">›</button>
-  </div>
-  <div class="bar"><i id="pb"></i></div>
-  <div class="pc" id="pc"></div>
-
+<div class="wrap">
+  <h1>Compétition du 19 décembre</h1>
+  <div class="count" id="count"></div>
+  <p class="sub" id="prog"></p>
+  <div class="bar"><i id="bar"></i></div>
+  <p class="note">Jours de judo supposés : mardi et vendredi. Cochez ce que vous avez fait. Les séances faciles restent à 130 bpm maximum.</p>
   <div id="list"></div>
-
-  <div class="tips">
-    <b>Règles simples.</b> Jamais 2 séances dures le même jour. Au moins 1 jour de repos complet par semaine. Si tu manques de temps ou si tu es fatigué (poste de nuit), garde le fractionné, la force et ton endurance d’1 h, et saute d’abord l’endurance 2 et la puissance. Échauffe-toi toujours, et la technique passe avant la charge.<br><br>
-    <b>Progression.</b> Quand tout passe avec 1 à 2 répétitions en réserve, ajoute un peu de charge à la séance suivante. Le cycle se répète toutes les 4 semaines : 2 de montée, 1 de pic, 1 de décharge.
-  </div>
-
-  <h2 class="s">Poids</h2>
-  <p class="dt">Objectif : rester sous 66 kg. Regarde la tendance sur 2 à 3 semaines plutôt que le chiffre du jour : avec la musculation, le poids peut monter un peu sans que tu grossisses.</p>
-  <div class="wr"><input id="wi" type="text" inputmode="decimal" placeholder="kg" aria-label="Poids en kg"><button class="go" id="wa">Ajouter</button></div>
-  <div class="wl" id="wl"></div>
-
-  <h2 class="s">Sauvegarde entre appareils</h2>
-  <p class="dt">Tes données restent sur chaque appareil. Pour les copier de l’iPhone vers l’iPad ou le Mac : exporte ici, colle sur l’autre appareil, puis importe.</p>
-  <textarea id="bk" aria-label="Données" placeholder="Les données apparaissent ici"></textarea>
-  <div class="row"><button class="go" id="ex">Exporter</button><button class="go" id="im">Importer</button></div>
-  <p class="dt" id="bm"></p>
-
-  <button class="rs" id="rs">Tout réinitialiser</button>
-</main>
-
-<div id="tm" hidden>
-  <div id="tph"></div>
-  <div id="ttm"></div>
-  <div id="trd"></div>
-  <div class="tb"><button id="tp">Pause</button><button id="ts">Arrêter</button></div>
 </div>
-
+<div class="tm" id="tm" hidden>
+  <div class="ov" id="tmOv"></div>
+  <div class="lb" id="tmLb"></div>
+  <div class="cd" id="tmCd"></div>
+  <div class="nx" id="tmNx"></div>
+  <div class="pb"><i id="tmPb"></i></div>
+  <div class="row">
+    <button class="main" id="tmGo">Démarrer</button>
+    <button id="tmSkip">Passer</button>
+    <button id="tmClose">Fermer</button>
+  </div>
+</div>
 <script>
-var START=[2026,10,30];
-var L={
- L1:{n:"Montée en charge 1",fs:3,fr:8,rest:"90 s",ps:3,pr:5,hw:30,hr:30,hn:8,en:60,eo:40,jn:4},
- L2:{n:"Montée en charge 2",fs:4,fr:6,rest:"2 min",ps:4,pr:5,hw:30,hr:30,hn:10,en:60,eo:40,jn:5},
- L3:{n:"Pic du cycle",fs:5,fr:5,rest:"2 min",ps:5,pr:4,hw:40,hr:20,hn:8,en:60,eo:40,jn:6},
- DEC:{n:"Décharge : on récupère",fs:2,fr:8,rest:"60 s",ps:2,pr:5,hw:30,hr:30,hn:6,en:45,eo:30,jn:3},
- TAP:{n:"Affûtage avant compétition",fs:2,fr:6,rest:"90 s",ps:0,pr:0,hw:30,hr:30,hn:6,en:30,jn:0}
+(function(){
+var KEY="cardio-judo-v1",S={done:{},notes:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){S=JSON.parse(raw)||S;S.done=S.done||{};S.notes=S.notes||{};}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+var TYPES={
+ A1:{t:"Fractionné A",s:"corde · 10 × 30 s rapide / 30 s repos",d:"Corde à sauter. 5 min d’échauffement, puis 10 × (30 s rapide, 30 s repos), puis 5 min de retour au calme.",int:1},
+ A2:{t:"Fractionné A",s:"corde · 14 × 30 s rapide / 20 s repos",d:"Corde à sauter. 5 min d’échauffement, puis 14 × (30 s rapide, 20 s repos), puis 5 min de retour au calme.",int:1},
+ B1:{t:"Fractionné B",s:"corde · 4 rounds de 3 min",d:"Corde à sauter. 4 rounds de 3 min : 20 s rapide, 10 s lent, répétés. 2 min de repos entre les rounds.",int:1},
+ B2:{t:"Fractionné B",s:"corde · 4 rounds de 4 min",d:"Corde à sauter. 4 rounds de 4 min : 40 s rapide, 20 s lent, répétés. 1 min 30 de repos entre les rounds. Dernier fractionné avant la compétition.",int:1},
+ V:{t:"Vélo facile",s:"45 à 60 min · 130 bpm max",d:"Vélo d’appartement 45 à 60 min, 130 bpm maximum. Respirez par le nez si possible."},
+ VR:{t:"Vélo facile + renfo",s:"vélo 45 à 60 min · renfo 20 à 25 min",d:"<b>Vélo</b> : 45 à 60 min, 130 bpm maximum.<br><b>Renfo</b> (en frais, 2 répétitions en réserve) :<br>• Tractions : 4 × 5 à 8<br>• Pompes explosives : 4 × 10 à 15<br>• Uchi-komi à l’élastique : 3 prises × 3 séries de 10 à 15, rapides, 45 s de repos<br>• Gainage : 3 × 30 à 40 s (planche, puis latérale)"},
+ J:{t:"Judo",s:"entraînement au dojo",d:"Entraînement au dojo. Pas d’autre effort intense ce jour-là."},
+ R:{t:"Repos",s:"récupération",d:"Repos complet. Dormez bien et mangez suffisamment, surtout des glucides."},
+ AF:{t:"Vélo très facile",s:"30 min + 3 accélérations",d:"30 min de vélo très facile, avec 3 accélérations de 10 s pour rester vif."},
+ RM:{t:"Repos ou marche",s:"20 min de marche possible",d:"Repos, ou 20 min de marche. Pas de judo dur ni de fractionné. Préparez votre sac."},
+ C:{t:"Compétition",s:"jour J",d:"Échauffement progressif. Entre les actions, relâchez les épaules et expirez longuement."}
 };
-function phase(i){if(i===0)return"L1";if(i===1)return"L2";if(i===2)return"TAP";if(i===3)return"DEC";return["L1","L2","L3","DEC"][(i-4)%4]}
-function wkDate(i,add){return new Date(START[0],START[1],START[2]+7*i+add)}
-function fd(d){return d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}
-function build(i){
-  var p=L[phase(i)],s=[],tap=phase(i)==="TAP";
-  s.push({id:"force",t:"Force du corps entier",x:"Squat à la barre "+p.fs+" × "+p.fr+"<br>Soulevé de terre roumain (barre) "+p.fs+" × "+p.fr+"<br>Développé militaire haltères (ou pompes TRX) "+p.fs+" × "+p.fr+"<br>Tractions (ou rowing TRX) "+p.fs+" × "+p.fr+"<br>Gainage planche 3 × 40 s<br>Repos : "+p.rest+". "+(tap?"Léger, au plus tard le 14 déc.":"Charge qui te laisse 1 à 2 répétitions en réserve."),n:1});
-  if(p.ps)s.push({id:"puis",t:"Explosivité et puissance",x:"Sauts squat "+p.ps+" × "+p.pr+"<br>Swing kettlebell "+p.ps+" × "+(p.pr*2)+"<br>Push press haltères "+p.ps+" × "+p.pr+"<br>Pompes explosives "+p.ps+" × "+p.pr+"<br>Repos 2 min. Vitesse maximale : arrête dès que ça ralentit.",n:1});
-  s.push({id:"frac",t:"Fractionné : "+p.hn+" × ("+p.hw+" s vite / "+p.hr+" s lent)",x:"Échauffement 10 min. Vélo d’appart, corde à sauter ou course.",c:{w:p.hw,r:p.hr,n:p.hn,l:["Vite","Lent"]},n:1});
-  s.push({id:"end",t:"Endurance : "+p.en+" min sous 130 bpm",x:"Vélo d’appart ou marche, allure facile. C’est ta base pour garder ton poids stable.",n:1});if(p.eo)s.push({id:"end2",t:"Endurance 2 (facultative) : "+p.eo+" min sous 130 bpm",x:"Vélo ou marche, quand ton planning le permet. Saute-la si tu es fatigué.",n:1,o:1});
-  if(p.jn)s.push({id:"j1",t:"Judo 1 + finisher : "+p.jn+" rounds de 4 min",x:"Uchi-komi ou randori intense, 1 min de repos entre les rounds.",c:{w:240,r:60,n:p.jn,l:["Effort","Repos"]}});
-  else s.push({id:"j1",t:"Judo 1 : entraînement normal",x:"Pas de finisher cette semaine."});
-  s.push({id:"j2",t:"Judo 2 : entraînement normal",x:"Sans finisher."});
-  return s;
-}
-var K="judo-fort-v1",D={done:{},notes:{},comp:"2026-12-19",w:[]},cur=0;
-try{var r=JSON.parse(localStorage.getItem(K)||"null");if(r&&typeof r==="object"){D.done=r.done||{};D.notes=r.notes||{};D.comp=r.comp||D.comp;D.w=r.w||[]}}catch(e){}
-function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
-(function(){var n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),b=new Date(START[0],START[1],START[2]);cur=Math.max(0,Math.min(103,Math.floor((a-b)/(7*864e5))))})();
-function esc(v){return String(v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
-var S=[];
-function render(){
-  S=build(cur);var h="",n=0,t=S.filter(function(s){return!s.o}).length;
-  S.forEach(function(s){
-    var k=cur+":"+s.id,d=!!D.done[k];if(d&&!s.o)n++;
-    h+="<div class=\"c"+(d?" done":"")+"\"><button class=\"ck\" data-k=\""+k+"\" aria-label=\"Séance faite\" aria-pressed=\""+d+"\">"+(d?"✓":"")+"</button><div><h3>"+s.t+"</h3><p>"+s.x+"</p>"+(s.c?"<button class=\"go\" data-g=\""+s.id+"\">Lancer le chrono</button>":"")+(s.n?"<input class=\"nt\" data-n=\""+k+"\" value=\""+esc(D.notes[k]||"")+"\" placeholder=\"Charges, ressenti…\" aria-label=\"Notes\">":"")+"</div></div>";
-  });
-  document.getElementById("list").innerHTML=h;
-  document.getElementById("wt").textContent="Semaine "+(cur+1)+" · "+L[phase(cur)].n;
-  document.getElementById("wd").textContent=fd(wkDate(cur,0))+" – "+fd(wkDate(cur,6));
-  document.getElementById("pb").style.width=(n/t*100)+"%";
-  var tot=Object.keys(D.done).length;
-  document.getElementById("pc").textContent=n+" sur "+t+" cette semaine · "+tot+" séance"+(tot>1?"s":"")+" au total";
-  var p=D.comp.split("-"),now=new Date(),a=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  var j=Math.round((new Date(+p[0],+p[1]-1,+p[2])-a)/864e5);
-  document.getElementById("cd").textContent=j>0?"J-"+j:(j===0?"Jour J":"Passé");
-  document.getElementById("cp").value=D.comp;
-  var w="";
-  D.w.slice(-6).forEach(function(e,i){
-    var idx=D.w.length-Math.min(6,D.w.length)+i;
-    w+="<div><span>"+e.d+"</span><b>"+e.v.toFixed(1).replace(".",",")+" kg</b><button data-w=\""+idx+"\" aria-label=\"Supprimer\">×</button></div>";
-  });
-  document.getElementById("wl").innerHTML=w;
-}
-document.getElementById("list").addEventListener("click",function(e){
-  var k=e.target.getAttribute("data-k"),g=e.target.getAttribute("data-g");
-  if(k){if(D.done[k])delete D.done[k];else D.done[k]=1;save();render()}
-  if(g){S.forEach(function(s){if(s.id===g)startTimer(s.c)})}
-});
-document.getElementById("list").addEventListener("change",function(e){
-  var n=e.target.getAttribute("data-n");
-  if(n){if(e.target.value)D.notes[n]=e.target.value;else delete D.notes[n];save()}
-});
-document.getElementById("pv").addEventListener("click",function(){if(cur>0){cur--;render()}});
-document.getElementById("nx").addEventListener("click",function(){if(cur<103){cur++;render()}});
-document.getElementById("cp").addEventListener("change",function(e){if(e.target.value){D.comp=e.target.value;save();render()}});
-document.getElementById("wa").addEventListener("click",function(){
-  var i=document.getElementById("wi"),v=parseFloat(i.value.replace(",","."));
-  if(!(v>=30&&v<=250)){i.focus();return}
-  D.w.push({d:new Date().toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"}),v:v});
-  i.value="";save();render();
-});
-document.getElementById("wl").addEventListener("click",function(e){
-  var x=e.target.getAttribute("data-w");
-  if(x!==null){D.w.splice(+x,1);save();render()}
-});
-var bk=document.getElementById("bk"),bm=document.getElementById("bm");
-document.getElementById("ex").addEventListener("click",function(){
-  bk.value=JSON.stringify(D);bk.focus();bk.select();
-  try{navigator.clipboard.writeText(bk.value).then(function(){bm.textContent="Copié. Colle-le sur l’autre appareil."},function(){bm.textContent="Copie le texte ci-dessus."})}catch(e){bm.textContent="Copie le texte ci-dessus."}
-});
-document.getElementById("im").addEventListener("click",function(){
-  try{
-    var r=JSON.parse(bk.value);
-    if(!r||typeof r.done!=="object")throw 0;
-    D={done:r.done||{},notes:r.notes||{},comp:r.comp||"2026-12-19",w:r.w||[]};
-    save();render();bm.textContent="Données importées."
-  }catch(e){bm.textContent="Texte invalide : colle d’abord les données exportées."}
-});
-var rb=document.getElementById("rs"),rt=null;
-rb.addEventListener("click",function(){
-  if(rt){clearTimeout(rt);rt=null;D={done:{},notes:{},comp:"2026-12-19",w:[]};save();render();rb.textContent="Tout réinitialiser";return}
-  rb.textContent="Appuie encore pour confirmer";
-  rt=setTimeout(function(){rt=null;rb.textContent="Tout réinitialiser"},4000);
-});
-/* Chrono */
-var T=null,ac=null,tm=document.getElementById("tm");
-function beep(f,ms){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+ms/1000)}catch(e){}}
-function vib(){try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
-function fmt(s){var m=Math.floor(s/60),r=s%60;return m>0?m+":"+(r<10?"0":"")+r:String(r)}
-function draw(){
-  var c=T.c;
-  tm.className=T.ph;
-  document.getElementById("tph").textContent=T.ph==="prep"?"Prépare-toi":T.ph==="work"?c.l[0]:T.ph==="rest"?c.l[1]:"Terminé, bravo !";
-  document.getElementById("ttm").textContent=T.ph==="done"?"✓":fmt(T.t);
-  document.getElementById("trd").textContent=T.ph==="done"?"":"Round "+T.r+" sur "+c.n;
-  document.getElementById("tp").hidden=T.ph==="done";
-  document.getElementById("tp").textContent=T.paused?"Reprendre":"Pause";
-  document.getElementById("ts").textContent=T.ph==="done"?"Fermer":"Arrêter";
-}
-function startTimer(c){
-  stopTimer();beep(1,1);
-  T={c:c,ph:"prep",t:5,r:1,paused:false};
-  tm.hidden=false;draw();
-  T.iv=setInterval(tick,1000);
-}
-function stopTimer(){if(T&&T.iv)clearInterval(T.iv);T=null;tm.hidden=true}
-function tick(){
-  if(T.paused)return;
-  T.t--;
-  if(T.t>0&&T.t<=3)beep(600,120);
-  if(T.t<=0){
-    var c=T.c;
-    if(T.ph==="prep"){T.ph="work";T.t=c.w;beep(900,400);vib()}
-    else if(T.ph==="work"){
-      if(T.r>=c.n){T.ph="done";clearInterval(T.iv);beep(900,800);vib()}
-      else{T.ph="rest";T.t=c.r;beep(500,300)}
-    }else if(T.ph==="rest"){T.r++;T.ph="work";T.t=c.w;beep(900,400);vib()}
+var PLAN=[["2026-12-03","A1"],["2026-12-04","J"],["2026-12-05","VR"],["2026-12-06","R"],["2026-12-07","B1"],["2026-12-08","J"],["2026-12-09","VR"],["2026-12-10","A2"],["2026-12-11","J"],["2026-12-12","VR"],["2026-12-13","R"],["2026-12-14","B2"],["2026-12-15","J"],["2026-12-16","V"],["2026-12-17","AF"],["2026-12-18","RM"],["2026-12-19","C"]];
+
+function pd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+var now=new Date(),todayIso=iso(now),todayMid=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+var WD=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
+
+function build(type){
+ var a=[],i,r,k;
+ function w(n,s,c){a.push({n:n,s:s,k:c});}
+ w("Échauffement",300,"warm");
+ if(type==="A1"||type==="A2"){
+  var n=type==="A1"?10:14,rs=type==="A1"?30:20;
+  for(i=0;i<n;i++){w("Rapide !",30,"work");w("Repos",rs,"rest");}
+ }else{
+  var rounds=4,pairs=type==="B1"?6:4,wk=type==="B1"?20:40,rt=type==="B1"?10:20,gap=type==="B1"?120:90;
+  for(r=0;r<rounds;r++){
+   for(k=0;k<pairs;k++){w("Rapide !",wk,"work");w("Lent",rt,"rest");}
+   if(r<rounds-1)w("Repos entre rounds",gap,"rest");
   }
-  draw();
+ }
+ w("Retour au calme",300,"warm");
+ return a;
 }
-document.getElementById("tp").addEventListener("click",function(){T.paused=!T.paused;draw()});
-document.getElementById("ts").addEventListener("click",stopTimer);
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+
+var list=document.getElementById("list");
+function render(){
+ var html="",doneN=0,open=null;
+ PLAN.forEach(function(p){
+  var d=pd(p[0]),t=TYPES[p[1]],dn=!!S.done[p[0]];
+  if(dn)doneN++;
+  if(!open&&p[0]>=todayIso&&!dn)open=p[0];
+  html+='<article class="day'+(p[0]===todayIso?" today":"")+(dn?" done":"")+(p[1]==="C"?" comp":"")+'" data-d="'+p[0]+'">'
+   +'<button class="head" aria-expanded="false"><span class="dt"><b>'+d.getDate()+'</b>'+WD[d.getDay()]+'</span>'
+   +'<span class="tt">'+t.t+'<small>'+t.s+'</small></span></button>'
+   +'<label class="ck"><input type="checkbox" aria-label="Séance faite"'+(dn?" checked":"")+'></label>'
+   +'<div class="body" hidden><p>'+t.d+'</p>'
+   +(t.int?'<button class="go" data-t="'+p[1]+'">Lancer le chrono</button>':'')
+   +'<textarea placeholder="Notes : ressenti, souffle, difficultés" aria-label="Notes">'+(S.notes[p[0]]||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</textarea></div></article>';
+ });
+ list.innerHTML=html;
+ var total=PLAN.length,pct=Math.round(doneN/total*100);
+ document.getElementById("bar").style.width=pct+"%";
+ document.getElementById("prog").textContent=doneN+" séance"+(doneN>1?"s":"")+" faite"+(doneN>1?"s":"")+" sur "+total;
+ var diff=Math.round((pd("2026-12-19")-todayMid)/864e5),c=document.getElementById("count");
+ c.textContent=diff>0?"J-"+diff:(diff===0?"Jour J":"Terminé");
+ if(open){var el=list.querySelector('[data-d="'+open+'"]');toggle(el,true);}
+}
+function toggle(el,force){
+ var b=el.querySelector(".body"),h=el.querySelector(".head"),show=force===undefined?b.hidden:force;
+ b.hidden=!show;h.setAttribute("aria-expanded",show?"true":"false");
+}
+list.addEventListener("click",function(e){
+ var art=e.target.closest(".day");if(!art)return;
+ if(e.target.closest(".head")){toggle(art);return;}
+ var go=e.target.closest(".go");if(go){openTimer(go.getAttribute("data-t"),art.getAttribute("data-d"));return;}
+});
+list.addEventListener("change",function(e){
+ var art=e.target.closest(".day");if(!art||e.target.type!=="checkbox")return;
+ var d=art.getAttribute("data-d");
+ if(e.target.checked)S.done[d]=true;else delete S.done[d];
+ save();refreshStats(art,e.target.checked);
+});
+list.addEventListener("input",function(e){
+ var art=e.target.closest(".day");if(!art||e.target.tagName!=="TEXTAREA")return;
+ S.notes[art.getAttribute("data-d")]=e.target.value;save();
+});
+function refreshStats(art,on){
+ art.classList.toggle("done",on);
+ var n=Object.keys(S.done).length,total=PLAN.length;
+ document.getElementById("bar").style.width=Math.round(n/total*100)+"%";
+ document.getElementById("prog").textContent=n+" séance"+(n>1?"s":"")+" faite"+(n>1?"s":"")+" sur "+total;
+}
+
+/* Chrono */
+var tm=document.getElementById("tm"),T=null,iv=null,ac=null,wl=null;
+function beep(f,dur){
+ try{if(!ac)return;var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+dur);}catch(e){}
+}
+function vib(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
+function fmt(ms){var s=Math.max(0,Math.ceil(ms/1000)),m=Math.floor(s/60);return m+":"+("0"+(s%60)).slice(-2);}
+function openTimer(type,date){
+ var segs=build(type),tot=0;segs.forEach(function(s){tot+=s.s;});
+ T={segs:segs,tot:tot,i:0,left:segs[0].s*1000,run:false,end:0,last:-1,date:date,over:false};
+ tm.hidden=false;draw();
+}
+function draw(){
+ if(!T)return;
+ var seg=T.segs[T.i],el=0,j;
+ for(j=0;j<T.i;j++)el+=T.segs[j].s;
+ if(!T.over)el+=seg.s-T.left/1000;else el=T.tot;
+ tm.className="tm "+(T.over?"rest":seg.k);
+ document.getElementById("tmOv").textContent=T.over?"":"Étape "+(T.i+1)+" sur "+T.segs.length;
+ document.getElementById("tmLb").textContent=T.over?"Séance terminée":seg.n;
+ document.getElementById("tmCd").textContent=T.over?"✓":fmt(T.left);
+ document.getElementById("tmNx").textContent=T.over?"Bien joué.":(T.segs[T.i+1]?"Ensuite : "+T.segs[T.i+1].n+" ("+T.segs[T.i+1].s+" s)":"Dernière étape");
+ document.getElementById("tmPb").style.width=Math.min(100,el/T.tot*100)+"%";
+ document.getElementById("tmGo").textContent=T.over?"Marquer comme fait":(T.run?"Pause":"Démarrer");
+ document.getElementById("tmSkip").hidden=T.over;
+}
+function tick(){
+ var l=T.end-Date.now();
+ if(l<=0){next();return;}
+ T.left=l;var sec=Math.ceil(l/1000);
+ if(sec<=3&&sec!==T.last){beep(600,.08);T.last=sec;}
+ draw();
+}
+function next(){
+ T.i++;
+ if(T.i>=T.segs.length){stop();T.over=true;beep(880,.5);vib([200,100,200]);draw();return;}
+ T.left=T.segs[T.i].s*1000;T.end=Date.now()+T.left;T.last=-1;
+ beep(T.segs[T.i].k==="work"?880:440,.35);vib(T.segs[T.i].k==="work"?[250]:[120,80,120]);
+ draw();
+}
+function start(){
+ try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();}catch(e){}
+ try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(x){wl=x;}).catch(function(){});}catch(e){}
+ T.run=true;T.end=Date.now()+T.left;iv=setInterval(tick,200);draw();
+}
+function stop(){T.run=false;clearInterval(iv);iv=null;try{if(wl){wl.release();wl=null;}}catch(e){}}
+function pause(){T.left=Math.max(0,T.end-Date.now());stop();draw();}
+document.getElementById("tmGo").addEventListener("click",function(){
+ if(T.over){
+  S.done[T.date]=true;save();closeT();render();return;
+ }
+ if(T.run)pause();else start();
+});
+document.getElementById("tmSkip").addEventListener("click",function(){
+ if(T.run){next();}else{T.i++;if(T.i>=T.segs.length){T.over=true;}else{T.left=T.segs[T.i].s*1000;}draw();}
+});
+function closeT(){if(T&&T.run)stop();T=null;tm.hidden=true;}
+document.getElementById("tmClose").addEventListener("click",closeT);
+
 render();
+})();
+</script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
 </script>
 </body>
 </html>
